@@ -1,0 +1,37 @@
+version: "2"
+
+# The SDK's own lint (its CI and Evide's): the standard linters plus a few
+# that matter for a public library.
+linters:
+  enable:
+    - errorlint
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    revive:
+      rules:
+        - name: exported
+        - name: package-comments
+    gosec:
+      excludes:
+        - G404 # math/rand/v2 for retry jitter, never for secrets
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters: [gosec, unparam]
+      - path: examples/
+        linters: [gosec]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/evidecz/evide-go

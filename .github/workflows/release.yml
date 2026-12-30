@@ -1,0 +1,65 @@
+name: Release
+
+# Releases the SDK (decision 0039 in Evide's repository): a tag v<version>
+# whose CHANGELOG entry exists gets a GitHub release with that entry as its
+# notes, and pkg.go.dev is asked to fetch the version (Go modules need no
+# registry: `go get github.com/evidecz/evide-go@v<version>` works once the
+# tag exists).
+#
+# Evide's repository pushes the tag (its sdk-go-mirror workflow) when a
+# version with its CHANGELOG entry reaches main there; nobody tags here by
+# hand.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: stable
+      - name: the tag is the version and has its CHANGELOG entry
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          code="$(sed -n 's/^const Version = "\(.*\)"$/\1/p' client.go)"
+          if [ "$version" != "$code" ]; then
+            echo "::error::tag $TAG but Version is $code"; exit 1
+          fi
+          awk -v v="$version" '$0 ~ "^## "v"([^0-9.]|$)" {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no entry for $version"; exit 1
+          fi
+      - name: tests
+        run: go test -race ./...
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "release $TAG exists"
+          else
+            gh release create "$TAG" --title "$TAG" --notes-file notes.md --verify-tag
+          fi
+      - name: ask pkg.go.dev to fetch the version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: curl -fsS "https://proxy.golang.org/github.com/evidecz/evide-go/@v/${TAG}.info" || true
