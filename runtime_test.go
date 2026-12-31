@@ -105,7 +105,7 @@ func TestAutomaticIdempotencyKey(t *testing.T) {
 // Every request names the SDK.
 func TestSDKHeaders(t *testing.T) {
 	c, _ := newTest(t, func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("X-Office-SDK") != "go/"+Version || !strings.HasPrefix(r.Header.Get("User-Agent"), "evide-sdk-go/") {
+		if r.Header.Get("X-Evide-SDK") != "go/"+Version || !strings.HasPrefix(r.Header.Get("User-Agent"), "evide-sdk-go/") {
 			t.Errorf("headers %v", r.Header)
 		}
 		_, _ = w.Write([]byte(`{}`))

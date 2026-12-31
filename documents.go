@@ -101,7 +101,7 @@ type IssueDocument struct {
 	// refused for an account Evide matches (VARIABLE_SYMBOL_NOT_ALLOWED).
 	VariableSymbol string `json:"variableSymbol,omitempty" example:"4567890123" validate:"omitempty,numeric,max=10"`
 	// SendEmail: false = Evide does not e-mail the document (only brands
-	// whose delivery is office send at all).
+	// whose delivery is evide send at all).
 	SendEmail *bool `json:"sendEmail,omitempty" example:"false"`
 	// Payments made before or at issue: a card charged at checkout, cash
 	// taken, the customer's credit set off. They do not change the totals

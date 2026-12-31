@@ -39,8 +39,8 @@ const (
 	EventDocumentOverdue EventType = "document.overdue"
 	// EventDocumentPublicLinkRotated means someone in Evide replaced the
 	// document's public link (a link sent to the wrong person); the old
-	// publicUrl answers 404 from now on. A product that stores publicUrl
-	// takes the new one from Document. Data: DocumentEvent.
+	// Links.Public answers 404 from now on. A product that stores it takes
+	// the new one from Document.Links.Public. Data: DocumentEvent.
 	EventDocumentPublicLinkRotated EventType = "document.public_link_rotated"
 
 	// EET events belong to the organization (Brand is empty): every

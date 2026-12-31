@@ -193,8 +193,9 @@ type EETRegister struct {
 	Code       string `json:"code" example:"POKLADNA1" validate:"required"`
 	Name       string `json:"name,omitempty" example:"Recepce"`
 	PremisesID int64  `json:"premisesId" example:"11" validate:"required"`
-	// Numbering: client (the product sends its receipt number) or office.
-	Numbering string `json:"numbering" example:"client" enums:"client,office" validate:"required"`
+	// Numbering: client (the product sends its receipt number) or evide
+	// (Evide numbers the receipts).
+	Numbering string `json:"numbering" example:"client" enums:"client,evide" validate:"required"`
 	// NumbersRepeatDaily: receipt numbers may restart every Prague day (a
 	// number is unique per day on the register); otherwise never repeat.
 	NumbersRepeatDaily bool       `json:"numbersRepeatDaily,omitempty" example:"false"`

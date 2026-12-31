@@ -453,8 +453,8 @@ it before a test run:
 The API key never leaves the client: printing it (`%v`, `%+v`, `%#v`)
 shows `evide.Client(https://api.evide.cz/api/v1)`, and no error contains
 the key. Every request sends `User-Agent: evide-sdk-go/<version>` and
-`X-Office-SDK: go/<version>` (the header Evide's request log reads from
-every SDK; its name predates the product's).
+`X-Evide-SDK: go/<version>` (the header Evide's request log reads from
+every SDK).
 
 ## Versioning
 
@@ -462,28 +462,6 @@ This module follows [semantic versioning](https://semver.org). While it is
 0.x, a minor version may rename an identifier; the
 [CHANGELOG](CHANGELOG.md) says so. The API's v1 only grows: new fields and
 operations, never a removed one. `evide.Version` is this release's version.
-
-## Migrating from the private module
-
-Before v0.11.0 the SDK was the private module
-`github.com/jetlio/office/backend/sdk`. The calls, types and fields are the
-same; change the imports and the qualifiers:
-
-| Before | Now |
-|---|---|
-| `…/backend/sdk/officeapi` and `…/backend/sdk/client` | `evide "github.com/evidecz/evide-go"` |
-| `…/backend/sdk/webhook` | `github.com/evidecz/evide-go/webhook` |
-| `officeapi.X` | `evide.X` |
-| `client.New(base, key, …)` | `evide.NewClient(base, key, …)` |
-| `client.HasCode`, `client.IdempotencyKey`, `client.WithRetries`, … | `evide.HasCode`, `evide.IdempotencyKey`, `evide.WithRetries`, … |
-
-```sh
-gofmt -w -r 'client.New -> evide.NewClient' .
-sed -i 's#github.com/jetlio/office/backend/sdk/webhook#github.com/evidecz/evide-go/webhook#; s#"github.com/jetlio/office/backend/sdk/\(officeapi\|client\)"#evide "github.com/evidecz/evide-go"#; s/\bofficeapi\./evide./g; s/\bclient\.\([A-Z]\)/evide.\1/g' $(grep -rl 'jetlio/office/backend/sdk' --include='*.go' .)
-goimports -w .
-```
-
-(Check `client.` replacements against your own variables named `client`.)
 
 ## Support
 

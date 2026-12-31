@@ -22,10 +22,10 @@ import (
 
 // Version is this SDK's version (semantic versioning, the tag
 // v<Version> of github.com/evidecz/evide-go). It is sent in the
-// User-Agent and in X-Office-SDK, the header Evide's request log reads
+// User-Agent and in X-Evide-SDK, the header Evide's request log reads
 // from every SDK (its name predates the product's; kept for
 // compatibility).
-const Version = "0.11.0"
+const Version = "0.12.0"
 
 // DefaultBaseURL is the API's origin NewClientFromEnv uses when
 // EVIDE_BASE_URL is not set.
@@ -536,7 +536,7 @@ func (c *Client) once(ctx context.Context, method, target string, body []byte, k
 	}
 	req.Header.Set("Authorization", "Bearer "+c.key)
 	req.Header.Set("User-Agent", "evide-sdk-go/"+Version)
-	req.Header.Set("X-Office-SDK", "go/"+Version)
+	req.Header.Set("X-Evide-SDK", "go/"+Version)
 	req.Header.Set("Accept", "application/json")
 	if key != "" {
 		req.Header.Set("Idempotency-Key", key)
