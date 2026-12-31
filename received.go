@@ -63,7 +63,7 @@ type PushReceivedDocument struct {
 	Note           string `json:"note,omitempty" validate:"max=2000"`
 	// PDF is the document itself (base64 in JSON), at most 10 MB (decoded;
 	// 13 981 016 characters of base64).
-	PDF []byte `json:"pdf" swaggertype:"string" format:"byte" maxLength:"13981016" validate:"required,max=10485760"`
+	PDF []byte `json:"pdf" swaggertype:"string" format:"byte" maxLength:"13981016" example:"JVBERi0xLjcK" validate:"required,max=10485760"`
 }
 
 // ReceivedSupplier is who supplied (the document's seller).
