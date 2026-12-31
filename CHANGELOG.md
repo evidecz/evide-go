@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the
 [semantic versioning](https://semver.org). While the SDK is 0.x, a minor version may rename
 an identifier; the entry says so.
 
+## Unreleased
+
+- No code change: `PushReceivedDocument.PDF` (`[]byte`, base64 in JSON) is documented as a
+  base64 string in the API reference (it read as an array of integers).
+
 ## 0.12.0
 
 - The SDK names itself in the `X-Evide-SDK` request header.

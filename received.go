@@ -61,8 +61,9 @@ type PushReceivedDocument struct {
 	VariableSymbol string `json:"variableSymbol,omitempty" example:"9202600012" validate:"omitempty,numeric,max=10"`
 	BankAccount    string `json:"bankAccount,omitempty" example:"CZ6508000000192000145399" validate:"max=34"`
 	Note           string `json:"note,omitempty" validate:"max=2000"`
-	// PDF is the document itself (base64 in JSON), at most 10 MB.
-	PDF []byte `json:"pdf" validate:"required,max=10485760"`
+	// PDF is the document itself (base64 in JSON), at most 10 MB (decoded;
+	// 13 981 016 characters of base64).
+	PDF []byte `json:"pdf" swaggertype:"string" format:"byte" maxLength:"13981016" validate:"required,max=10485760"`
 }
 
 // ReceivedSupplier is who supplied (the document's seller).
